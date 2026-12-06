@@ -25,7 +25,7 @@ new ApiStack(app, "AwsUgMalagaApi", {
 
 new GithubDeployStack(app, "AwsUgMalagaGithubDeploy", {
   env,
-  repo: app.node.tryGetContext("githubRepo") ?? "hugojm/aws-ug-malaga-website",
+  repo: app.node.tryGetContext("githubRepo") ?? "aws-ug-malaga/website",
   branch: "main",
   subjectPrefix: app.node.tryGetContext("githubSubjectPrefix") || undefined,
   existingProviderArn: app.node.tryGetContext("existingOidcProviderArn") || undefined,

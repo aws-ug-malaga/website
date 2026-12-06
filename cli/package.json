@@ -8,6 +8,6 @@
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test test/*.test.mjs" },
   "keywords": ["aws", "user-group", "malaga", "meetup", "cli"],
-  "repository": { "type": "git", "url": "git+https://github.com/hugojm/aws-ug-malaga-website.git", "directory": "cli" },
+  "repository": { "type": "git", "url": "git+https://github.com/aws-ug-malaga/website.git", "directory": "cli" },
   "license": "MIT"
 }

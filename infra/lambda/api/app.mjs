@@ -32,7 +32,7 @@ export async function handle(req, deps) {
   try {
     // ---------- public, read-only ----------
     if (method === "GET" && p.length === 0) {
-      return ok({ name: "AWS User Group Málaga API", version: VERSION, docs: "https://github.com/hugojm/aws-ug-malaga-website#attendee-api", limits: LIMITS });
+      return ok({ name: "AWS User Group Málaga API", version: VERSION, docs: "https://github.com/aws-ug-malaga/website#attendee-api", limits: LIMITS });
     }
     if (method === "GET" && p[0] === "group" && p.length === 1) {
       const f = await deps.feed();

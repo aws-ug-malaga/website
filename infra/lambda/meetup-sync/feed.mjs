@@ -2,7 +2,7 @@
 // Meetup's pages embed their Apollo cache in __NEXT_DATA__; we read events, venues, photos and the group from it.
 // Pure: all network access goes through the fetchText function passed in, so it runs the same in Lambda and locally.
 
-const UA = "Mozilla/5.0 (compatible; awsugmalaga-site-sync/1.0; +https://github.com/hugojm/aws-ug-malaga-website)";
+const UA = "Mozilla/5.0 (compatible; awsugmalaga-site-sync/1.0; +https://github.com/aws-ug-malaga/website)";
 export const PAGES = (group) => [
   `https://www.meetup.com/${group}/`,
   `https://www.meetup.com/${group}/events/`,
