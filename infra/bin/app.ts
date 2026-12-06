@@ -10,7 +10,7 @@ const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: "us-east-1" };
 
 const domainName: string | undefined = app.node.tryGetContext("domainName") || undefined;
 
-new SiteStack(app, "AwsUgMalagaSite", { env, domainName });
+new SiteStack(app, "AwsUgMalagaSite", { env, domainName, meetupGroup: app.node.tryGetContext("meetupGroup") || undefined });
 
 new GithubDeployStack(app, "AwsUgMalagaGithubDeploy", {
   env,
