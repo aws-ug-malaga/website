@@ -27,6 +27,9 @@ export interface SiteStackProps extends StackProps {
   contactConfigParam?: string;
   /** Attendee API base (…/v1): website talk proposals are forwarded there, the single proposals inbox. */
   attendeeApiUrl?: string;
+  /** SSM parameters for the passport (organisers, GitHub client id, sender; the GitHub client secret). Kept out of this public repo. */
+  passportConfigParam?: string;
+  passportGithubSecretParam?: string;
 }
 
 /**
@@ -66,10 +69,21 @@ export class SiteStack extends Stack {
         referrerPolicy: { referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN, override: true },
         contentSecurityPolicy: {
           contentSecurityPolicy:
-            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'",
+            "default-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com https://avatars.builderprofile.aws.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'",
           override: true,
         },
       },
+    });
+
+    // Clean URLs for the passport: /pasaporte and /s/<code> (a stamp's claim link) serve pasaporte.html.
+    const rewrite = new cloudfront.Function(this, "PrettyUrls", {
+      comment: "Serve pasaporte.html for /pasaporte and /s/<code>",
+      runtime: cloudfront.FunctionRuntime.JS_2_0,
+      code: cloudfront.FunctionCode.fromInline(`function handler(event) {
+  var r = event.request;
+  if (r.uri === "/pasaporte" || r.uri === "/pasaporte/" || r.uri === "/passport" || /^\\/s\\/[A-Za-z0-9]{8}\\/?$/.test(r.uri)) r.uri = "/pasaporte.html";
+  return r;
+}`),
     });
 
     const distribution = new cloudfront.Distribution(this, "Distribution", {
@@ -86,6 +100,7 @@ export class SiteStack extends Stack {
         cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
         responseHeadersPolicy: headers,
         compress: true,
+        functionAssociations: [{ function: rewrite, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
       },
       errorResponses: [
         { httpStatus: 403, responseHttpStatus: 404, responsePagePath: "/index.html", ttl: Duration.minutes(5) },
@@ -169,10 +184,46 @@ export class SiteStack extends Stack {
 
     const api = new apigw.HttpApi(this, "Api", { description: "AWS UG Malaga website API (reached through CloudFront)" });
     api.addRoutes({ path: "/api/contact", methods: [apigw.HttpMethod.POST], integration: new apigwInt.HttpLambdaIntegration("ContactInt", contact) });
-    // Throttle the whole API: a contact form never needs more.
-    (api.defaultStage!.node.defaultChild as apigw.CfnStage).defaultRouteSettings = { throttlingBurstLimit: 10, throttlingRateLimit: 2 };
+    // Passport: sign-in, stamps and Builder Center links. One Lambda, one table, same origin as the site (cookies stay first-party).
+    const passportTable = new dynamodb.Table(this, "Passport", {
+      partitionKey: { name: "pk", type: dynamodb.AttributeType.STRING },
+      sortKey: { name: "sk", type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      timeToLiveAttribute: "expiresAt",
+      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+      removalPolicy: RemovalPolicy.RETAIN, // people's stamps: never deleted with the stack
+    });
+    const passportConfig = props.passportConfigParam ?? "/ugmalaga/passport/config";
+    const passportGithubSecret = props.passportGithubSecretParam ?? "/ugmalaga/passport/github-secret";
+    const passport = new lambda.Function(this, "PassportApi", {
+      description: "Passport: sign-in (GitHub, email code), stamps, Builder Center links",
+      runtime: lambda.Runtime.NODEJS_22_X,
+      architecture: lambda.Architecture.ARM_64,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(path.join(__dirname, "../lambda/passport"), { exclude: ["test", "test/*"] }),
+      timeout: Duration.seconds(15),
+      memorySize: 256,
+      environment: { TABLE: passportTable.tableName, CONFIG_PARAM: passportConfig, GITHUB_SECRET_PARAM: passportGithubSecret },
+      logGroup: new logs.LogGroup(this, "PassportLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: RemovalPolicy.DESTROY }),
+    });
+    passportTable.grantReadWriteData(passport);
+    passport.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["ssm:GetParameter"],
+      resources: [passportConfig, passportGithubSecret].map((n) => this.formatArn({ service: "ssm", resource: "parameter", resourceName: n.replace(/^\//, "") })),
+    }));
+    passport.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["ses:SendEmail"],
+      resources: [this.formatArn({ service: "ses", resource: "identity", resourceName: "*" })],
+    }));
+    const passportInt = new apigwInt.HttpLambdaIntegration("PassportInt", passport);
+    for (const p of ["/api/auth/{proxy+}", "/api/me", "/api/me/{proxy+}", "/api/claim", "/api/claim/{code}", "/api/admin/{proxy+}"]) {
+      api.addRoutes({ path: p, methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST], integration: passportInt });
+    }
 
-    distribution.addBehavior("/api/contact", new origins.HttpOrigin(`${api.apiId}.execute-api.${this.region}.amazonaws.com`), {
+    // Throttle the whole API. A full room claiming a stamp at once is the peak; the contact form has its own bot checks.
+    (api.defaultStage!.node.defaultChild as apigw.CfnStage).defaultRouteSettings = { throttlingBurstLimit: 100, throttlingRateLimit: 25 };
+
+    distribution.addBehavior("/api/*", new origins.HttpOrigin(`${api.apiId}.execute-api.${this.region}.amazonaws.com`), {
       allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
       viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
       cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,

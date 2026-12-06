@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte · AWS User Group Málaga</title>
+<meta name="description" content="Tu pasaporte de AWS User Group Málaga: un sello por cada meetup y reto.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE the same loud, playful community site; here it is personal: your own booklet
+   IDEA a physical passport on the table, the cover in the site's black/orange, Boqui stickers as stamps
+   COLOUR near-black #010103 and white, orange #FE5200 leads, pink for focus, mosaic colours on stamp edges
+   TYPE Inter Tight 800 headlines, Inter text
+   LAYOUT laptop: booklet left, profile right; phone: booklet, then profile, then stamps list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0d);--ink:light-dark(#010103,#f5f5f6);--soft:light-dark(#4b4b52,#a8a8b0);--line:light-dark(#e3e3e6,#26262b);--card:light-dark(#f4f4f5,#16161a);--black:#010103;--orange:#fe5200;--pink:#fe348c;--purple:#c248ff;--blue:#047bf3;--green:#69b631;--yellow:#ffc21a;--paper:#fbf7ef}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+html[lang=en] .es,html[lang=es] .en{display:none}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1;letter-spacing:-.045em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(48px,7vw,104px);letter-spacing:-.055em;line-height:.92}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:14px}
+h3{font-size:20px;letter-spacing:-.03em;margin-bottom:8px;line-height:1.15}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#c8c8ce}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:6px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn.main{background:var(--orange);color:var(--black)}
+.btn.dark{background:var(--black);color:#fff;border-color:#3a3a42}
+.btn.ghost{background:none;color:inherit;border-color:currentColor}
+.btn.small{min-height:40px;padding:8px 14px;font-size:15px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--black);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:stretch;text-decoration:none;flex:none;height:44px}
+.brand .hex{background:var(--black);border:1px solid #2a2a30;display:grid;place-items:center;width:44px}
+.brand .hex img{width:30px}
+.brand .name{background:#fff;color:var(--black);font:800 16px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;padding:5px 12px;display:flex;flex-direction:column;justify-content:center}
+.brand .name small{font-weight:600;font-size:13px;color:#55555c}
+.links{display:flex;gap:4px 24px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;color:#d4d4d8}
+.links a:hover,.links a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--orange)}
+.lang{flex:none;background:none;color:#fff;border:2px solid #3a3a42;border-radius:6px;font:700 14px Inter,sans-serif;min-height:40px;min-width:52px;cursor:pointer}
+.lang:hover{border-color:var(--orange)}
+/* hero */
+.hero{background:var(--black);color:#fff}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.banner{margin-top:24px;display:flex;gap:16px;align-items:center;background:#16161a;border:1px solid #2a2a30;border-left:6px solid var(--orange);border-radius:10px;padding:16px 18px;max-width:760px}
+.banner img{width:64px;flex:none}
+.banner b{display:block;font:800 22px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.banner span{color:#c8c8ce;font-size:15px}
+.banner.ok{border-left-color:var(--green)}
+.banner.bad{border-left-color:var(--pink)}
+/* sign in */
+.signin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px;margin:18px 0}
+.or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+.f{display:grid;gap:6px;margin-bottom:12px}
+.f label{font-weight:600;font-size:15px}
+.f input,.f select{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+.f input:focus,.f select:focus{outline:2px solid var(--orange);outline-offset:1px}
+.f input.code{font:700 28px/1 "Inter Tight",monospace;letter-spacing:.3em;text-align:center}
+.inline{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.inline .f{flex:1 1 220px;margin:0}
+.msg{font-size:15px;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.msg.err{color:var(--pink)}
+.gh svg{width:22px;height:22px}
+.steps{display:grid;gap:14px;margin-top:8px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:6px;background:var(--orange);color:var(--black);font:800 18px/34px "Inter Tight",sans-serif;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* passport layout */
+.mine{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.counter{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 0}
+.counter b{display:block;font:800 clamp(34px,4vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.counter span{color:#a8a8b0;font-size:15px}
+/* 3D booklet (adapted from the Pasaporte de Espetos design) */
+.p3d{--page-w:min(40vw,15.5rem);display:grid;justify-items:center;gap:14px;margin:0}
+.p3d-stage{width:calc(var(--page-w) * 2 + 1rem);height:calc(var(--page-w) / .71 + 2rem);display:grid;place-items:center;perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.p3d.drag .p3d-stage{cursor:grabbing}
+.p3d-book{position:relative;width:var(--page-w);aspect-ratio:.71;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p3d.drag .p3d-book{transition:none}
+.leaf{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center}
+.cover{transform:translateZ(2px);transition:transform .9s cubic-bezier(.3,.6,.2,1)}
+.cover.open{transform:translateZ(2px) rotateY(-178deg)}
+.base{transform:translateZ(-2px)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 8px 8px 3px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.back{transform:rotateY(180deg);border-radius:8px 3px 3px 8px}
+.front-cover{background:var(--black);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9% 10%;border-left:7px solid var(--orange)}
+.front-cover .t{font:800 clamp(17px,2.2vw,26px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.front-cover .t small{display:block;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.front-cover img{width:58%;align-self:center;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(254,82,0,.35))}
+.front-cover .who{font:700 12px/1.3 Inter,sans-serif;color:#c8c8ce;border-top:1px solid #2a2a30;padding-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back-cover{background:var(--black);border-right:7px solid var(--orange)}
+.paper{background:var(--paper);color:#2a2622}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.13),transparent 12%)}
+.back.paper::after{background:linear-gradient(to left,rgba(0,0,0,.13),transparent 12%)}
+.slots{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,1fr);gap:5% 8%;padding:9% 10% 11%}
+.slots .hd{grid-column:1/-1;font:800 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8073}
+.slot{position:relative;display:grid;place-items:center;border:2px dashed #cfc6b8;border-radius:8px;color:#a59b8c;font:800 18px "Inter Tight",sans-serif}
+.slot.prize{border:2px solid var(--orange);color:var(--orange);font-size:12px;text-align:center;line-height:1.1;padding:4px}
+.slot.filled{border-color:transparent}
+.slot img{width:96%;height:96%;object-fit:contain;animation:stick .45s ease-out both}
+.slot.filled.prize::after{content:"🎁";position:absolute;top:-12px;right:-10px;font-size:18px}
+@keyframes stick{0%{transform:scale(1.4) rotate(var(--r));opacity:0}100%{transform:rotate(var(--r))}}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hint{width:100%;text-align:center;font-size:13px;color:var(--soft)}
+.books{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.books button{min-height:40px;padding:6px 12px;border-radius:6px;border:2px solid var(--line);background:none;color:inherit;font:700 14px Inter,sans-serif;cursor:pointer}
+.books button[aria-pressed=true]{border-color:var(--orange);background:var(--orange);color:var(--black)}
+@media(prefers-reduced-motion:reduce){.p3d-book,.cover{transition:none}.slot img{animation:none}}
+/* profile */
+.profile{display:grid;gap:18px}
+.me{display:flex;gap:14px;align-items:center}
+.me img,.me .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--orange);flex:none}
+.me b{display:block;font:800 22px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.me span{font-size:14px;color:var(--soft)}
+.bc{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.bc img{width:48px;height:48px;border-radius:50%;flex:none}
+.bc b{display:block;font-size:16px}
+.bc small{display:block;color:var(--soft);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--orange);color:var(--black)}
+.linkbtn{background:none;border:0;color:var(--soft);text-decoration:underline;font:600 14px Inter,sans-serif;cursor:pointer;padding:4px 0}
+/* stamps list */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.list img{width:44px;flex:none}
+.list b{display:block}
+.list small{color:var(--soft)}
+.kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-left:auto;flex:none}
+/* organisers */
+.admin{background:var(--card)}
+.claimurl{display:grid;gap:10px;background:var(--black);color:#fff;border-radius:14px;padding:24px;margin-top:16px}
+.claimurl b{font:800 clamp(22px,4vw,46px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;word-break:break-all}
+.claimurl code{font:800 clamp(28px,5vw,60px)/1 "Inter Tight",monospace;letter-spacing:.12em;color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--soft);font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--green);margin-right:6px}
+.dot.off{background:#8a8a92}
+footer{background:var(--black);color:#c8c8ce;font-size:14px}
+footer a{color:#fff}
+@media(max-width:900px){.signin,.mine{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="hex"><img src="/assets/logo-hex.png" alt=""></span><span class="name">AWS User Group<small>Málaga</small></span></a>
+    <div class="links">
+      <a href="/#meetup"><span class="es">Próximo meetup</span><span class="en">Next meetup</span></a>
+      <a href="/#anteriores"><span class="es">Anteriores</span><span class="en">Past meetups</span></a>
+      <a href="/pasaporte" aria-current="page"><span class="es">Pasaporte</span><span class="en">Passport</span></a>
+    </div>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero band">
+    <div class="wrap">
+      <h1><span class="es">Tu pasaporte<em>.</em></span><span class="en">Your passport<em>.</em></span></h1>
+      <p class="lead" style="margin-top:18px"><span class="es">Un sello por cada meetup al que vienes y cada reto que completas. En cada sesión enseñamos un enlace: ábrelo y el sello es tuyo.</span><span class="en">One stamp for every meetup you come to and every challenge you complete. Each session shows a link: open it and the stamp is yours.</span></p>
+      <div class="banner" id="claimBanner" hidden role="status" aria-live="polite"><img src="/assets/stickers/classic.png" alt=""><div><b id="claimTitle"></b><span id="claimText"></span></div></div>
+      <div class="counter" id="counter" hidden>
+        <div><b id="nStamps">0</b><span class="es">sellos</span><span class="en">stamps</span></div>
+        <div><b id="nEvents">0</b><span class="es">meetups</span><span class="en">meetups</span></div>
+        <div><b id="nChallenges">0</b><span class="es">retos</span><span class="en">challenges</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="band soft" id="loading" style="margin:0"><span class="es">Cargando…</span><span class="en">Loading…</span></p>
+
+  <!-- signed out -->
+  <section class="band" id="signedOut" hidden>
+    <div class="wrap signin">
+      <div>
+        <h2><span class="es">Entra para ver tus sellos</span><span class="en">Sign in to see your stamps</span></h2>
+        <ol class="steps">
+          <li><span class="es">Entra con GitHub o con un código que te mandamos por email. Sin contraseñas.</span><span class="en">Sign in with GitHub or with a code we email you. No passwords.</span></li>
+          <li><span class="es">En cada meetup o reto abre el enlace del sello (lo enseñamos en pantalla).</span><span class="en">At each meetup or challenge, open the stamp link (we show it on screen).</span></li>
+          <li><span class="es">Si quieres, enlaza tu perfil de AWS Builder Center para que aparezca en tu pasaporte.</span><span class="en">If you like, link your AWS Builder Center profile so it shows on your passport.</span></li>
+        </ol>
+      </div>
+      <div class="box">
+        <a class="btn dark gh" id="ghLogin" href="/api/auth/github" style="width:100%">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="es">Entrar con GitHub</span><span class="en">Sign in with GitHub</span>
+        </a>
+        <div class="or"><span class="es">o con tu email</span><span class="en">or with your email</span></div>
+        <form id="emailForm" novalidate>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn main" type="submit" style="width:100%"><span class="es">Enviarme un código</span><span class="en">Email me a code</span></button>
+        </form>
+        <form id="codeForm" novalidate hidden>
+          <p><span class="es">Te hemos mandado un código de 6 cifras a</span><span class="en">We sent a 6-digit code to</span> <b id="sentTo"></b>.</p>
+          <div class="f"><label for="code"><span class="es">Código</span><span class="en">Code</span></label><input class="code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+          <button class="btn main" type="submit" style="width:100%"><span class="es">Entrar</span><span class="en">Sign in</span></button>
+          <button class="linkbtn" type="button" id="otherEmail"><span class="es">Usar otro email</span><span class="en">Use another email</span></button>
+        </form>
+        <p class="msg" id="loginMsg" role="alert"></p>
+        <p class="soft" style="font-size:13px;margin:12px 0 0"><span class="es">Guardamos tu nombre, tu email o usuario de GitHub y tus sellos solo para el pasaporte. Nunca los compartimos.</span><span class="en">We keep your name, your email or GitHub user and your stamps only for the passport. We never share them.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- signed in -->
+  <section class="band" id="signedIn" hidden>
+    <div class="wrap mine">
+      <div>
+        <figure class="p3d" id="book">
+          <div class="p3d-stage" id="stage" role="button" tabindex="0" aria-pressed="false">
+            <div class="p3d-book" id="bookBody">
+              <div class="leaf cover" id="coverLeaf">
+                <div class="face front-cover">
+                  <div class="t"><small>AWS User Group Málaga</small><span class="es">Pasaporte</span><span class="en">Passport</span></div>
+                  <img src="/assets/stickers/aws-ug-malaga.png" alt="">
+                  <div class="who" id="coverName"></div>
+                </div>
+                <div class="face back paper"><div class="slots" id="pageLeft"></div></div>
+              </div>
+              <div class="leaf base">
+                <div class="face paper"><div class="slots" id="pageRight"></div></div>
+                <div class="face back back-cover"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="controls">
+            <button class="btn small main" type="button" id="openBtn"><span class="es">Abrir</span><span class="en">Open</span></button>
+            <button class="btn small ghost" type="button" id="flipBtn"><span class="es">Girar</span><span class="en">Turn</span></button>
+            <span class="hint"><span class="es">Arrastra para girarlo. Toca para abrirlo.</span><span class="en">Drag to turn it. Tap to open it.</span></span>
+          </figcaption>
+          <div class="books" id="books" hidden></div>
+        </figure>
+      </div>
+
+      <div class="profile">
+        <div class="box">
+          <div class="me"><span id="avatarBox"></span><div><b id="myName"></b><span id="mySub"></span></div></div>
+          <form id="nameForm" class="inline" style="margin-top:14px" novalidate>
+            <div class="f"><label for="name"><span class="es">Nombre en el pasaporte</span><span class="en">Name on the passport</span></label><input id="name" maxlength="60" autocomplete="name"></div>
+            <button class="btn small ghost" type="submit"><span class="es">Guardar</span><span class="en">Save</span></button>
+          </form>
+          <p class="msg" id="nameMsg" role="status"></p>
+        </div>
+
+        <div class="box">
+          <h3>AWS Builder Center</h3>
+          <div id="bcLinked" hidden>
+            <div class="bc"><span id="bcAvatar"></span><div><b id="bcName"></b><small id="bcAlias"></small><div class="tags" id="bcTags"></div></div></div>
+            <button class="linkbtn" type="button" id="bcUnlink"><span class="es">Quitar enlace</span><span class="en">Remove link</span></button>
+          </div>
+          <form id="bcForm" novalidate>
+            <p class="soft" style="font-size:15px"><span class="es">Escribe tu alias de builder.aws.com (por ejemplo @tu-alias) y mostraremos tu perfil en el pasaporte.</span><span class="en">Type your builder.aws.com alias (for example @your-alias) and we'll show your profile on the passport.</span></p>
+            <div class="inline">
+              <div class="f"><label for="bcAliasIn">Alias</label><input id="bcAliasIn" placeholder="@alias" maxlength="120" autocapitalize="off" spellcheck="false"></div>
+              <button class="btn small main" type="submit"><span class="es">Enlazar</span><span class="en">Link</span></button>
+            </div>
+          </form>
+          <p class="msg" id="bcMsg" role="status"></p>
+        </div>
+
+        <div class="box">
+          <h3><span class="es">Tus sellos</span><span class="en">Your stamps</span></h3>
+          <ul class="list" id="stampList"></ul>
+          <p class="soft" id="noStamps" style="font-size:15px;margin:0"><span class="es">Aún no tienes sellos. En el próximo meetup te esperamos con el primero.</span><span class="en">No stamps yet. Your first one is waiting at the next meetup.</span></p>
+        </div>
+
+        <button class="linkbtn" type="button" id="logout"><span class="es">Cerrar sesión</span><span class="en">Sign out</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- organisers -->
+  <section class="band admin" id="admin" hidden>
+    <div class="wrap">
+      <h2><span class="es">Organizadores: sellos</span><span class="en">Organisers: stamps</span></h2>
+      <p class="soft"><span class="es">Crea un sello para una sesión o un reto. Enseña el enlace en pantalla: cada persona lo puede reclamar una vez mientras esté abierto.</span><span class="en">Create a stamp for a session or a challenge. Show the link on screen: each person can claim it once while it's open.</span></p>
+      <form id="newStamp" class="inline" novalidate>
+        <div class="f" style="flex:3 1 280px"><label for="stTitle"><span class="es">Título</span><span class="en">Title</span></label><input id="stTitle" maxlength="120" required placeholder="Meetup enero · Bedrock Agents"></div>
+        <div class="f" style="flex:1 1 140px"><label for="stKind"><span class="es">Tipo</span><span class="en">Type</span></label><select id="stKind"><option value="event">Meetup</option><option value="challenge">Reto / Challenge</option></select></div>
+        <div class="f" style="flex:1 1 120px"><label for="stHours"><span class="es">Abierto (horas)</span><span class="en">Open (hours)</span></label><input id="stHours" type="number" min="1" max="72" value="6"></div>
+        <button class="btn main" type="submit"><span class="es">Crear sello</span><span class="en">Create stamp</span></button>
+      </form>
+      <p class="msg" id="adminMsg" role="status"></p>
+      <div class="claimurl" id="claimUrl" hidden>
+        <span class="es">Abre este enlace para conseguir el sello</span><span class="en">Open this link to get the stamp</span>
+        <b id="claimUrlText"></b>
+        <div><span class="es">Código</span><span class="en">Code</span>: <code id="claimCode"></code></div>
+        <div><button class="btn small main" type="button" id="copyUrl"><span class="es">Copiar enlace</span><span class="en">Copy link</span></button></div>
+      </div>
+      <table id="sessions" hidden>
+        <thead><tr><th><span class="es">Sello</span><span class="en">Stamp</span></th><th><span class="es">Estado</span><span class="en">Status</span></th><th><span class="es">Conseguidos</span><span class="en">Claimed</span></th><th><span class="es">Enlace</span><span class="en">Link</span></th><th></th></tr></thead>
+        <tbody id="sessionRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap"><a href="/">← AWS User Group Málaga</a></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var lang = function () { return document.documentElement.lang === "en" ? "en" : "es"; };
+  var t = function (es, en) { return lang() === "en" ? en : es; };
+  var SLOTS = 12, PRIZES = [6, 12];
+  var STICKERS = ["classic", "en-la-nube", "costa-del-sol", "quillo", "love", "500", "zzz", "aws-ug-malaga"];
+  var state = { me: null, book: 0 };
+
+  var ERR = {
+    email: ["Revisa el email.", "Check the email."],
+    too_many_codes: ["Has pedido muchos códigos. Prueba dentro de un rato.", "Too many codes requested. Try again later."],
+    code: ["El código son 6 cifras.", "The code is 6 digits."],
+    code_wrong: ["Código incorrecto.", "Wrong code."],
+    code_expired: ["El código ha caducado. Pide otro.", "The code expired. Ask for a new one."],
+    too_many_attempts: ["Demasiados intentos. Pide otro código.", "Too many tries. Ask for a new code."],
+    unknown_code: ["Este enlace de sello no existe.", "This stamp link doesn't exist."],
+    closed: ["Este sello ya está cerrado.", "This stamp is closed."],
+    not_open_yet: ["Este sello aún no está abierto.", "This stamp isn't open yet."],
+    alias: ["Ese alias no es válido.", "That alias isn't valid."],
+    builder_not_found: ["No encontramos ese perfil en Builder Center.", "We couldn't find that Builder Center profile."],
+    builder_taken: ["Ese perfil ya está enlazado a otro pasaporte. Escríbenos si es tuyo.", "That profile is already linked to another passport. Write to us if it's yours."],
+    name: ["Escribe un nombre.", "Type a name."],
+    title: ["Escribe un título.", "Type a title."],
+    github_not_configured: ["El acceso con GitHub aún no está activo. Usa tu email.", "GitHub sign-in isn't active yet. Use your email."],
+    login: ["Entra primero.", "Sign in first."]
+  };
+  var errText = function (code) { var e = ERR[code]; return e ? t(e[0], e[1]) : t("Algo ha fallado. Inténtalo otra vez.", "Something went wrong. Try again."); };
+
+  function api(method, path, body) {
+    return fetch(path, { method: method, credentials: "same-origin", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+      .catch(function () { return { ok: false, status: 0, body: { error: "network" } }; });
+  }
+
+  // ---------- language (shared with the home page) ----------
+  function setLang(l) {
+    document.documentElement.lang = l;
+    $("lang").textContent = l === "en" ? "ES" : "EN";
+    $("lang").setAttribute("aria-label", l === "en" ? "Cambiar a español" : "Switch to English");
+    try { localStorage.setItem("ugm-lang", l); } catch (e) {}
+    if (state.me) render();
+  }
+  $("lang").addEventListener("click", function () { setLang(lang() === "en" ? "es" : "en"); });
+  var saved = null; try { saved = localStorage.getItem("ugm-lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"));
+
+  // ---------- claim link: /s/<code> ----------
+  var m = location.pathname.match(/^\/s\/([A-Za-z0-9]{8})\/?$/);
+  var claimCode = m ? m[1].toUpperCase() : null;
+  function banner(kind, title, text) {
+    $("claimBanner").hidden = false;
+    $("claimBanner").className = "banner" + (kind ? " " + kind : "");
+    $("claimTitle").textContent = title;
+    $("claimText").textContent = text;
+  }
+
+  // ---------- booklet ----------
+  var rot = { x: -12, y: 20 }, open = false, drag = null;
+  function applyRot() { $("bookBody").style.transform = "rotateX(" + rot.x + "deg) rotateY(" + rot.y + "deg) translateX(" + (open ? 50 : 0) + "%)"; }
+  function setOpen(v) { open = v; $("coverLeaf").classList.toggle("open", v); $("stage").setAttribute("aria-pressed", String(v)); $("openBtn").innerHTML = v ? '<span class="es">Cerrar</span><span class="en">Close</span>' : '<span class="es">Abrir</span><span class="en">Open</span>'; applyRot(); }
+  $("stage").addEventListener("pointerdown", function (e) { e.currentTarget.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, rx: rot.x, ry: rot.y, moved: false }; });
+  $("stage").addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    drag.moved = true; $("book").classList.add("drag");
+    rot = { x: Math.max(-70, Math.min(70, drag.rx - dy * .4)), y: drag.ry + dx * .5 }; applyRot();
+  });
+  function endDrag() { if (drag && !drag.moved) setOpen(!open); drag = null; $("book").classList.remove("drag"); }
+  $("stage").addEventListener("pointerup", endDrag);
+  $("stage").addEventListener("pointercancel", function () { drag = null; $("book").classList.remove("drag"); });
+  $("stage").addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "Enter" || k === " ") setOpen(!open);
+    else if (k === "ArrowLeft") rot.y -= 15; else if (k === "ArrowRight") rot.y += 15;
+    else if (k === "ArrowUp") rot.x = Math.min(70, rot.x + 15); else if (k === "ArrowDown") rot.x = Math.max(-70, rot.x - 15);
+    else return;
+    e.preventDefault(); applyRot();
+  });
+  $("openBtn").addEventListener("click", function () { setOpen(!open); });
+  $("flipBtn").addEventListener("click", function () { rot.y += 180; applyRot(); });
+
+  function slotHtml(n, stamp) {
+    var prize = PRIZES.indexOf(n) >= 0;
+    if (stamp) {
+      var img = STICKERS[(n - 1 + state.book * SLOTS) % STICKERS.length];
+      var r = ((n * 37) % 11) - 5;
+      return '<div class="slot filled' + (prize ? " prize" : "") + '" title="' + esc(stamp.title) + '"><img src="/assets/stickers/' + img + '.png" alt="' + esc(stamp.title) + '" style="--r:' + r + 'deg;transform:rotate(' + r + 'deg)" draggable="false"></div>';
+    }
+    return '<div class="slot' + (prize ? " prize" : "") + '">' + (prize ? "🎁<br>" + t("Premio", "Prize") : n) + "</div>";
+  }
+  function renderBook() {
+    var stamps = state.me.stamps, books = Math.max(1, Math.ceil((stamps.length + 1) / SLOTS));
+    if (state.book >= books) state.book = books - 1;
+    var page = stamps.slice(state.book * SLOTS, state.book * SLOTS + SLOTS);
+    var left = '<span class="hd">' + t("Sellos", "Stamps") + " · " + (state.book + 1) + "</span>", right = '<span class="hd">AWS UG Málaga</span>';
+    for (var n = 1; n <= SLOTS; n++) { var h = slotHtml(n, page[n - 1]); if (n <= SLOTS / 2) left += h; else right += h; }
+    $("pageLeft").innerHTML = left; $("pageRight").innerHTML = right;
+    $("coverName").textContent = state.me.user.name || state.me.user.github || "";
+    $("books").hidden = books < 2;
+    if (books > 1) {
+      var b = "";
+      for (var i = 0; i < books; i++) b += '<button type="button" data-book="' + i + '" aria-pressed="' + (i === state.book) + '">' + t("Pasaporte ", "Passport ") + (i + 1) + "</button>";
+      $("books").innerHTML = b;
+    }
+  }
+  $("books").addEventListener("click", function (e) { var b = e.target.closest("[data-book]"); if (b) { state.book = Number(b.getAttribute("data-book")); renderBook(); } });
+
+  // ---------- render signed-in view ----------
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(lang() === "en" ? "en-GB" : "es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Madrid" }); } catch (e) { return ""; } }
+  function avatar(url, size) { return url && /^https:\/\/(avatars\.githubusercontent\.com|avatars\.builderprofile\.aws\.dev)\//.test(url) ? '<img src="' + esc(url) + '" alt="" width="' + size + '" height="' + size + '" referrerpolicy="no-referrer">' : '<span class="ph"></span>'; }
+  function render() {
+    var me = state.me, u = me.user;
+    $("loading").hidden = true; $("signedOut").hidden = true; $("signedIn").hidden = false; $("counter").hidden = false;
+    $("nStamps").textContent = me.stamps.length;
+    $("nEvents").textContent = me.stamps.filter(function (s) { return s.kind === "event"; }).length;
+    $("nChallenges").textContent = me.stamps.filter(function (s) { return s.kind === "challenge"; }).length;
+    $("avatarBox").innerHTML = avatar(u.avatar || (u.builder && u.builder.avatar), 64);
+    $("myName").textContent = u.name || t("Sin nombre", "No name yet");
+    $("mySub").textContent = (u.github ? "GitHub @" + u.github : u.email || "") + (u.since ? " · " + t("desde ", "since ") + fmtDate(u.since) : "");
+    if (document.activeElement !== $("name")) $("name").value = u.name || "";
+    var b = u.builder;
+    $("bcLinked").hidden = !b; $("bcForm").hidden = !!b;
+    if (b) {
+      $("bcAvatar").innerHTML = avatar(b.avatar, 48);
+      $("bcName").innerHTML = '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.name || b.alias) + "</a>";
+      $("bcAlias").textContent = "@" + b.alias + (b.country ? " · " + b.country : "");
+      $("bcTags").innerHTML = (b.programs || []).map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("");
+    }
+    $("noStamps").hidden = me.stamps.length > 0;
+    $("stampList").innerHTML = me.stamps.slice().reverse().map(function (s, i) {
+      var img = STICKERS[(me.stamps.length - 1 - i) % STICKERS.length];
+      return '<li><img src="/assets/stickers/' + img + '.png" alt=""><div><b>' + esc(s.title) + "</b><small>" + fmtDate(s.at) + '</small></div><span class="kind">' + (s.kind === "challenge" ? t("Reto", "Challenge") : "Meetup") + "</span></li>";
+    }).join("");
+    renderBook(); applyRot();
+    $("admin").hidden = !me.organiser;
+    if (me.organiser && !state.adminLoaded) { state.adminLoaded = true; loadSessions(); }
+  }
+
+  function showSignedOut() {
+    $("loading").hidden = true; $("signedIn").hidden = true; $("admin").hidden = true; $("counter").hidden = true; $("signedOut").hidden = false;
+    $("ghLogin").href = "/api/auth/github?next=" + encodeURIComponent(location.pathname);
+  }
+
+  // ---------- sign in ----------
+  var pendingEmail = "";
+  $("emailForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim(), btn = e.submitter || e.target.querySelector("button");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("loginMsg").className = "msg err"; $("loginMsg").textContent = errText("email"); return; }
+    btn.disabled = true; $("loginMsg").textContent = "";
+    api("POST", "/api/auth/email/start", { email: email, lang: lang(), website: e.target.website.value }).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { $("loginMsg").className = "msg err"; $("loginMsg").textContent = errText(r.body.error); return; }
+      pendingEmail = email; $("sentTo").textContent = email;
+      $("emailForm").hidden = true; $("codeForm").hidden = false; $("code").focus();
+    });
+  });
+  $("codeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = e.submitter || e.target.querySelector("button[type=submit]");
+    btn.disabled = true; $("loginMsg").textContent = "";
+    api("POST", "/api/auth/email/verify", { email: pendingEmail, code: $("code").value.replace(/\s/g, "") }).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { $("loginMsg").className = "msg err"; $("loginMsg").textContent = errText(r.body.error); return; }
+      boot();
+    });
+  });
+  $("otherEmail").addEventListener("click", function () { $("codeForm").hidden = true; $("emailForm").hidden = false; $("code").value = ""; $("email").focus(); });
+  $("logout").addEventListener("click", function () { api("POST", "/api/auth/logout", {}).then(function () { state.me = null; state.adminLoaded = false; showSignedOut(); }); });
+
+  // ---------- profile ----------
+  $("nameForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    api("POST", "/api/me", { name: $("name").value }).then(function (r) {
+      $("nameMsg").className = r.ok ? "msg" : "msg err";
+      $("nameMsg").textContent = r.ok ? t("Guardado.", "Saved.") : errText(r.body.error);
+      if (r.ok) { state.me = r.body; render(); }
+    });
+  });
+  $("bcForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = e.submitter || e.target.querySelector("button"); btn.disabled = true;
+    $("bcMsg").className = "msg"; $("bcMsg").textContent = t("Buscando tu perfil…", "Looking up your profile…");
+    api("POST", "/api/me/builder", { alias: $("bcAliasIn").value }).then(function (r) {
+      btn.disabled = false;
+      $("bcMsg").className = r.ok ? "msg" : "msg err";
+      $("bcMsg").textContent = r.ok ? "" : errText(r.body.error);
+      if (r.ok) { state.me = r.body; render(); }
+    });
+  });
+  $("bcUnlink").addEventListener("click", function () { api("POST", "/api/me/builder/unlink", {}).then(function (r) { if (r.ok) { state.me = r.body; render(); } }); });
+
+  // ---------- organisers ----------
+  function loadSessions() {
+    api("GET", "/api/admin/sessions").then(function (r) {
+      if (!r.ok) return;
+      $("sessions").hidden = r.body.sessions.length === 0;
+      $("sessionRows").innerHTML = r.body.sessions.map(function (s) {
+        return "<tr><td><b>" + esc(s.title) + "</b><br><small class=soft>" + (s.kind === "challenge" ? t("Reto", "Challenge") : "Meetup") + " · " + fmtDate(s.opensAt) + "</small></td>" +
+          '<td><span class="dot' + (s.open ? "" : " off") + '"></span>' + (s.open ? t("Abierto", "Open") : t("Cerrado", "Closed")) + "</td>" +
+          "<td>" + Number(s.claims) + "</td>" +
+          '<td><a href="' + esc(s.url) + '">/s/' + esc(s.code) + "</a></td>" +
+          "<td>" + (s.open ? '<button class="btn small ghost" type="button" data-close="' + esc(s.code) + '">' + t("Cerrar", "Close") + "</button>" : "") + "</td></tr>";
+      }).join("");
+    });
+  }
+  $("sessionRows").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-close]"); if (!b) return;
+    b.disabled = true;
+    api("POST", "/api/admin/sessions/" + b.getAttribute("data-close") + "/close", {}).then(loadSessions);
+  });
+  $("newStamp").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = e.submitter || e.target.querySelector("button"); btn.disabled = true;
+    api("POST", "/api/admin/sessions", { title: $("stTitle").value, kind: $("stKind").value, hours: Number($("stHours").value) }).then(function (r) {
+      btn.disabled = false;
+      $("adminMsg").className = r.ok ? "msg" : "msg err";
+      $("adminMsg").textContent = r.ok ? "" : errText(r.body.error);
+      if (!r.ok) return;
+      $("claimUrl").hidden = false;
+      $("claimUrlText").textContent = r.body.session.url.replace(/^https:\/\//, "");
+      $("claimCode").textContent = r.body.session.code;
+      $("copyUrl").onclick = function () { navigator.clipboard && navigator.clipboard.writeText(r.body.session.url); $("copyUrl").textContent = t("¡Copiado!", "Copied!"); };
+      $("stTitle").value = "";
+      loadSessions();
+    });
+  });
+
+  // ---------- start ----------
+  function claim() {
+    return api("POST", "/api/claim", { code: claimCode }).then(function (r) {
+      history.replaceState(null, "", "/pasaporte");
+      var c = claimCode; claimCode = null;
+      if (r.ok) {
+        state.me = r.body.passport;
+        var title = r.body.stamp ? r.body.stamp.title : (state.me.stamps.filter(function (s) { return s; }).slice(-1)[0] || {}).title;
+        if (r.body.already) banner("", t("Ya tenías este sello", "You already have this stamp"), t("Solo hay uno por persona. ¡Gracias por venir!", "There's one per person. Thanks for coming!"));
+        else { banner("ok", t("¡Sello conseguido!", "Stamp collected!"), title || ""); setOpen(true); }
+        render();
+      } else {
+        banner("bad", t("No se pudo sellar", "Couldn't stamp it"), errText(r.body.error) + " (" + c + ")");
+        boot(true);
+      }
+    });
+  }
+  function boot(skipClaim) {
+    var err = new URLSearchParams(location.search).get("error");
+    if (err === "github") { banner("bad", t("No se pudo entrar con GitHub", "GitHub sign-in failed"), t("Inténtalo otra vez o usa tu email.", "Try again or use your email.")); history.replaceState(null, "", location.pathname); }
+    api("GET", "/api/me").then(function (r) {
+      if (r.ok) {
+        state.me = r.body;
+        if (claimCode && !skipClaim) return claim();
+        render();
+      } else {
+        showSignedOut();
+        if (claimCode) {
+          api("GET", "/api/claim/" + claimCode).then(function (c) {
+            if (c.ok) banner(c.body.open ? "" : "bad", c.body.title, c.body.open ? t("Entra para conseguir este sello.", "Sign in to collect this stamp.") : errText("closed"));
+            else banner("bad", t("Enlace de sello", "Stamp link"), errText(c.body.error));
+          });
+        }
+      }
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
