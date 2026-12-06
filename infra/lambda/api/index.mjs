@@ -29,7 +29,7 @@ const notify = async (p) => {
     await sns.send(new PublishCommand({
       TopicArn: process.env.PROPOSALS_TOPIC_ARN,
       Subject: `Nueva propuesta de charla: ${p.title}`.slice(0, 99),
-      Message: `${p.title}\n\n${p.abstract}\n\nFormato: ${p.format} · Idioma: ${p.lang}\nPonente: ${p.name} (${p.contact})\n\nVer todas: awsugm admin proposals`,
+      Message: `${p.title}\n\n${p.abstract}\n\nFormato: ${p.format} · Idioma: ${p.lang} · Vía: ${p.source}\nPonente: ${p.name} (${p.contact})\n\nVer todas: awsugm admin proposals`,
     }));
   } catch (e) { console.warn(JSON.stringify({ msg: "proposal notify failed", error: String(e) })); }
 };

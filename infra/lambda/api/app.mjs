@@ -70,6 +70,7 @@ export async function handle(req, deps) {
         title: clean(body.title, 120), abstract: cleanBlock(body.abstract, 2000), name: clean(body.name, 80), contact: clean(body.contact, 120),
         format: ["talk", "lightning", "workshop"].includes(body.format) ? body.format : "talk",
         lang: ["es", "en"].includes(body.lang) ? body.lang : "es",
+        source: ["cli", "web", "mcp"].includes(body.source) ? body.source : "api",
       };
       if (prop.title.length < 5 || prop.abstract.length < 20 || prop.name.length < 2 || prop.contact.length < 3) {
         return err(400, "invalid", "title (5+), abstract (20+), name and contact are required");

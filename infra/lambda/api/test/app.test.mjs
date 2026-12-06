@@ -119,6 +119,7 @@ test("talk proposals: validate, store, notify, list for admins only", async () =
   const r = await handle({ method: "POST", path: "/v1/proposals", body: good, headers: {} }, { store: new MemoryStore(), feed: async () => FEED, isAdmin: async () => false, now: () => new Date(), randomInt, hash, notify: async (p) => sent.push(p) });
   assert.equal(r.status, 201);
   assert.equal(sent[0].format, "lightning");
+  assert.equal(sent[0].source, "api", "unknown sources fall back to api");
   assert.equal((await call("POST", "/v1/proposals", { body: good })).status, 201);
   assert.equal((await call("GET", "/v1/admin/proposals", { admin: "secret" })).body.proposals[0].title, good.title);
 });

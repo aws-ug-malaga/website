@@ -97,7 +97,8 @@ test("live session from organiser and attendees", async () => {
 test("talk proposals", async () => {
   const r = await json("a", "propose", "--title", "Migrando a ECS", "--abstract", "Tres años de contenedores en producción.", "--contact", "@ana", "--format", "lightning");
   assert.equal(r.received, true);
-  assert.equal((await json("org", "admin", "proposals")).proposals[0].format, "lightning");
+  const listed = (await json("org", "admin", "proposals")).proposals[0];
+  assert.deepEqual([listed.format, listed.source], ["lightning", "cli"]);
 });
 
 test("organiser token is only sent to admin and question routes", () => {

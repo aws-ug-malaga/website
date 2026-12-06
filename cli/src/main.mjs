@@ -245,7 +245,7 @@ export async function main(argv) {
           p = { title: p.title || (await ask(rl, t.pTitle)), abstract: p.abstract || (await ask(rl, t.pAbstract)), name: p.name || (await ask(rl, t.pName)), contact: p.contact || (await ask(rl, t.pContact)), format: p.format || (await ask(rl, t.pFormat, "talk")), lang: p.lang || (await ask(rl, t.pLang, lang)) };
         } finally { rl.close(); }
       }
-      const r = await api.post("/proposals", p);
+      const r = await api.post("/proposals", { ...p, source: "cli" });
       if (flags.json) return json(r);
       return okLine(t.proposed);
     }
@@ -329,7 +329,7 @@ export async function main(argv) {
         const r = await api.get("/admin/proposals");
         if (flags.json) return json(r);
         if (!r.proposals.length) return out(c.dim(t.noProposals));
-        for (const p of r.proposals) out("", `${c.orange(p.format.padEnd(10))} ${c.bold(p.title)} ${c.dim(`[${p.lang}]`)}`, `${" ".repeat(11)}${p.name} · ${c.blue(p.contact)} · ${c.dim(formatDate(p.createdAt, lang))}`, ...wrap(p.abstract).map((l) => `${" ".repeat(11)}${c.dim(l)}`));
+        for (const p of r.proposals) out("", `${c.orange(p.format.padEnd(10))} ${c.bold(p.title)} ${c.dim(`[${p.lang}${p.source ? ` · ${p.source}` : ""}]`)}`, `${" ".repeat(11)}${p.name} · ${c.blue(p.contact)} · ${c.dim(formatDate(p.createdAt, lang))}`, ...wrap(p.abstract).map((l) => `${" ".repeat(11)}${c.dim(l)}`));
         return;
       }
       default: return out(ADMIN_HELP);
