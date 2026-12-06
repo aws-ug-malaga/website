@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { GetParameterCommand, SSMClient } from "@aws-sdk/client-ssm";
+import { forwardProposal, toProposal } from "./forward.mjs";
 
 const ddb = new DynamoDBClient({});
 const ses = new SESv2Client({});
@@ -60,6 +61,14 @@ export const handler = async (event) => {
   }
   if (!EMAIL.test(data.email)) return reply(400, { error: "email", field: "email" });
   if (input.consent !== true) return reply(400, { error: "consent", field: "consent" });
+
+  // Talk proposals: the attendee API is the single inbox (it stores and emails them). Fall back to
+  // storing + emailing here only if it can't take the proposal, so nothing is ever lost.
+  const lang = input.lang === "en" ? "en" : "es";
+  if (input.type === "talk" && (await forwardProposal(process.env.ATTENDEE_API_URL, toProposal(data, lang)))) {
+    console.log(JSON.stringify({ msg: "submission forwarded", type: "talk" }));
+    return reply(200, { ok: true });
+  }
 
   const id = randomUUID();
   const now = new Date();

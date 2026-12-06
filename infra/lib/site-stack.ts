@@ -25,6 +25,8 @@ export interface SiteStackProps extends StackProps {
   meetupGroup?: string;
   /** SSM parameter holding {"recipients":[...],"sender":"..."} for the contact form (kept out of this public repo). */
   contactConfigParam?: string;
+  /** Attendee API base (…/v1): website talk proposals are forwarded there, the single proposals inbox. */
+  attendeeApiUrl?: string;
 }
 
 /**
@@ -149,10 +151,10 @@ export class SiteStack extends Stack {
       runtime: lambda.Runtime.NODEJS_22_X,
       architecture: lambda.Architecture.ARM_64,
       handler: "index.handler",
-      code: lambda.Code.fromAsset(path.join(__dirname, "../lambda/contact")),
+      code: lambda.Code.fromAsset(path.join(__dirname, "../lambda/contact"), { exclude: ["test", "test/*"] }),
       timeout: Duration.seconds(10),
       memorySize: 256,
-      environment: { TABLE: submissions.tableName, CONFIG_PARAM: configParam },
+      environment: { TABLE: submissions.tableName, CONFIG_PARAM: configParam, ATTENDEE_API_URL: props.attendeeApiUrl ?? "" },
       logGroup: new logs.LogGroup(this, "ContactLogs", { retention: logs.RetentionDays.THREE_MONTHS, removalPolicy: RemovalPolicy.DESTROY }),
     });
     submissions.grant(contact, "dynamodb:PutItem");

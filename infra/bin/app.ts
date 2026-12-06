@@ -9,9 +9,12 @@ const app = new App();
 // us-east-1 so a custom-domain certificate can sit in the same stack as CloudFront.
 const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: "us-east-1" };
 
+// The deployed attendee API (AwsUgMalagaApi ApiUrl output); website talk proposals are forwarded there.
+const attendeeApiUrl: string = app.node.tryGetContext("attendeeApiUrl") || "https://22kre80udc.execute-api.us-east-1.amazonaws.com/v1";
+
 const domainName: string | undefined = app.node.tryGetContext("domainName") || undefined;
 
-new SiteStack(app, "AwsUgMalagaSite", { env, domainName, meetupGroup: app.node.tryGetContext("meetupGroup") || undefined, contactConfigParam: app.node.tryGetContext("contactConfigParam") || undefined });
+new SiteStack(app, "AwsUgMalagaSite", { env, domainName, meetupGroup: app.node.tryGetContext("meetupGroup") || undefined, contactConfigParam: app.node.tryGetContext("contactConfigParam") || undefined, attendeeApiUrl });
 
 // Attendee API (awsugm CLI / MCP). Reads events.json from the public site, so it doesn't depend on the site stack.
 new ApiStack(app, "AwsUgMalagaApi", {
