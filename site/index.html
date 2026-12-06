@@ -135,7 +135,9 @@ p{margin:0 0 14px;max-width:62ch}
 .offer li:nth-child(2)::before{background:var(--pink)}
 .offer li:nth-child(3)::before{background:var(--blue)}
 .offer li:nth-child(4)::before{background:var(--green)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 24px}
 .person{display:flex;gap:18px;align-items:center;margin-top:16px}
+.avatar.alt{background:var(--orange)}
 .avatar{flex:none;width:72px;height:72px;border-radius:8px;background:var(--pink);display:grid;place-items:center;overflow:hidden}
 .avatar img{width:60px;image-rendering:pixelated}
 .person strong{display:block;font-size:19px}
@@ -268,10 +270,16 @@ footer a:hover{color:var(--orange)}
       </div>
       <div class="card">
         <h3><span class="es">Quién lo organiza</span><span class="en">Who runs it</span></h3>
-        <p><span class="es">Somos voluntarios. El grupo forma parte de la red mundial de AWS User Groups.</span><span class="en">We're volunteers. The group is part of the worldwide AWS User Groups network.</span></p>
-        <div class="person">
-          <div class="avatar"><img src="assets/stickers/classic.png" alt=""></div>
-          <div><strong>Hugo Jiménez</strong><span><span class="es">Fundador y líder del grupo</span><span class="en">Founder and group leader</span></span></div>
+        <p><span class="es">Somos dos co-organizadores voluntarios. El grupo forma parte de la red mundial de AWS User Groups.</span><span class="en">We're two volunteer co-organizers. The group is part of the worldwide AWS User Groups network.</span></p>
+        <div class="people">
+          <div class="person">
+            <div class="avatar"><img src="assets/stickers/classic.png" alt=""></div>
+            <div><strong>Hugo Jiménez</strong><span><span class="es">Co-organizador</span><span class="en">Co-organizer</span></span></div>
+          </div>
+          <div class="person">
+            <div class="avatar alt"><img src="assets/stickers/costa-del-sol.png" alt=""></div>
+            <div><strong>Fernando Blesa</strong><span><span class="es">Co-organizador</span><span class="en">Co-organizer</span></span></div>
+          </div>
         </div>
         <p style="margin-top:22px"><span class="es">¿Te apetece echar una mano con la organización?</span><span class="en">Fancy helping organise?</span> <a class="textlink" data-link="contact" href="#patrocina"><span class="es">Escríbenos</span><span class="en">Get in touch</span></a></p>
       </div>
