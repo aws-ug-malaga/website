@@ -3,7 +3,7 @@
 AWS User Group Málaga in your terminal: upcoming meetups, search across past talks, live Q&A with voting, raffles and talk proposals. No dependencies. Needs Node 20 or later.
 
 ```bash
-git clone https://github.com/hugojm/aws-ug-malaga-website && cd aws-ug-malaga-website/cli
+git clone https://github.com/aws-ug-malaga/website && cd website/cli
 npm link        # then: awsugm   (or run without installing: node bin/awsugm.mjs)
 ```
 
