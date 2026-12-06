@@ -7,6 +7,11 @@ export interface GithubDeployStackProps extends StackProps {
   repo: string;
   /** Branch allowed to deploy. */
   branch: string;
+  /**
+   * Subject prefix GitHub puts in the token. Repos with immutable subjects use
+   * "repo:<owner>@<ownerId>/<repo>@<repoId>"; see GET /repos/{owner}/{repo}/actions/oidc/customization/sub.
+   */
+  subjectPrefix?: string;
   /** Set when the account already has the GitHub OIDC provider (only one per account is allowed). */
   existingProviderArn?: string;
 }
@@ -32,7 +37,11 @@ export class GithubDeployStack extends Stack {
       assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": `repo:${props.repo}:ref:refs/heads/${props.branch}`,
+          // Either subject format, always pinned to this repo's branch.
+          "token.actions.githubusercontent.com:sub": [
+            ...(props.subjectPrefix ? [`${props.subjectPrefix}:ref:refs/heads/${props.branch}`] : []),
+            `repo:${props.repo}:ref:refs/heads/${props.branch}`,
+          ],
         },
       }),
     });

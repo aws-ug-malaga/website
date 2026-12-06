@@ -42,6 +42,8 @@ gh variable set AWS_DEPLOY_ROLE_ARN --body <DeployRoleArn>
 
 If the account already has a GitHub OIDC provider, pass `-c existingOidcProviderArn=<arn>` to the first deploy.
 
+GitHub repos created from late 2026 use **immutable OIDC subjects** (`repo:<owner>@<ownerId>/<repo>@<repoId>:ref:...`). Read yours with `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` and put its `sub_claim_prefix` in `githubSubjectPrefix` in `infra/cdk.json`; otherwise the workflow fails with "Not authorized to perform sts:AssumeRoleWithWebIdentity".
+
 ## Custom domain
 
 1. Create (or transfer) a Route 53 hosted zone for the domain in the same account.

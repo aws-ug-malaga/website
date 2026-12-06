@@ -3,6 +3,7 @@
   "context": {
     "domainName": "",
     "githubRepo": "hugojm/aws-ug-malaga-website",
+    "githubSubjectPrefix": "repo:hugojm@45270169/aws-ug-malaga-website@1485376101",
     "existingOidcProviderArn": ""
   }
 }
