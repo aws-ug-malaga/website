@@ -3,7 +3,7 @@ name: Deploy
 on:
   push:
     branches: [main]
-    paths: ["site/**", "infra/**", ".github/workflows/deploy.yml"]
+    paths: ["site/**", "infra/**", "cli/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -34,4 +34,6 @@ jobs:
           aws-region: us-east-1
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: node --test lambda/api/test/*.test.mjs ../cli/test/*.test.mjs
       - run: npx cdk deploy AwsUgMalagaSite --require-approval never ${{ vars.DOMAIN_NAME != '' && format('-c domainName={0}', vars.DOMAIN_NAME) || '' }}
+      - run: npx cdk deploy AwsUgMalagaApi --require-approval never

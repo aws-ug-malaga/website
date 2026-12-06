@@ -33,6 +33,18 @@ export function excerpt(md = "", max = 280) {
   return para.length > max ? para.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : para;
 }
 
+/** Whole Meetup markdown description as plain text (kept for the attendee API's event detail and search). */
+export function plainText(md = "", max = 4000) {
+  const t = md
+    .replace(/\r\n?/g, "\n")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`#>]+/g, "")
+    .split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : t;
+}
+
 /** Meetup photo URLs come as highres_<id>.jpeg; the 600_ variant is a ~600px JPEG. */
 const photoUrl = (p) => (p?.highResUrl ? p.highResUrl.replace(/\/highres_(\d+)\.(jpe?g|png|webp)$/i, "/600_$1.jpeg") : null);
 
@@ -63,6 +75,7 @@ export function parse(pagesHtml, group, now = new Date()) {
         going: v.going?.totalCount ?? prev?.going ?? null,
         max: v.maxTickets || null,
         excerpt: excerpt(v.description) || prev?.excerpt || "",
+        description: plainText(v.description) || prev?.description || "",
         photo: photoUrl(photo) ?? prev?.photo ?? null,
       });
     }

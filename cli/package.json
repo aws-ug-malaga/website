@@ -1,0 +1,13 @@
+{
+  "name": "awsugm",
+  "version": "0.1.0",
+  "description": "AWS User Group Málaga from your terminal: meetups, live Q&A, raffles and talk proposals",
+  "type": "module",
+  "bin": { "awsugm": "bin/awsugm.mjs" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["aws", "user-group", "malaga", "meetup", "cli"],
+  "repository": { "type": "git", "url": "git+https://github.com/hugojm/aws-ug-malaga-website.git", "directory": "cli" },
+  "license": "MIT"
+}
