@@ -74,12 +74,29 @@ p{margin:0 0 14px;max-width:62ch}
 .cal span{display:block;font:800 50px/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;padding-bottom:8px}
 .when{font-size:20px;font-weight:700;line-height:1.35}
 .when small{display:block;font-weight:500;color:var(--soft);font-size:16px}
-.agenda{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
-.agenda li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.agenda time{font:800 28px/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.agenda strong{display:block;font-size:19px;line-height:1.3}
-.agenda span{color:var(--soft);font-size:16px}
 .note{font-size:14px;color:var(--soft);margin-top:14px}
+.stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 48px;border-top:1px solid #26262b;padding-top:24px;margin-top:8px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:800 clamp(34px,4vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats span{color:#a8a8b0;font-size:15px;margin-top:6px}
+.stats:empty{display:none}
+.going{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-top:4px}
+.going::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--green)}
+.side{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.side img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--purple)}
+.side .in{padding:22px 24px 24px}
+.side small{display:block;color:var(--soft);font-size:14px;margin-bottom:6px}
+.side h3{font-size:clamp(22px,2.2vw,28px)}
+.side p{color:var(--soft);font-size:16px;margin:8px 0 0}
+.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.ev{display:flex;flex-direction:column;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s}
+.ev:hover{transform:translateY(-3px)}
+.ev img,.ev .ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--purple)}
+.ev .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev time{font-size:14px;color:var(--soft);font-weight:600}
+.ev h3{font-size:20px;margin:0}
+.ev .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.more{display:flex;justify-content:flex-start;margin-top:28px}
 /* formats: building-block tiles */
 .formats{background:var(--card)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
@@ -141,9 +158,8 @@ footer li{padding:4px 0}
 footer a{color:#e4e4e8;text-decoration:none}
 footer a:hover{color:var(--orange)}
 .fine{border-top:1px solid #26262b;margin-top:36px;padding-top:20px;font-size:14px;color:#8e8e98}
-@media(max-width:900px){.links{display:none}.hero .top,.next,.speak .wrap,.mascot .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr)}.stickers{grid-template-columns:repeat(2,minmax(0,1fr))}.brand .name small{display:none}.mosaic{height:300px}.lockup{top:auto;bottom:20px;transform:none}.cal{width:84px}.cal span{font-size:40px}.agenda time{font-size:23px}.code pre{font-size:13px}}
-</style>
+@media(max-width:900px){.past{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.hero .top,.next,.speak .wrap,.mascot .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.past{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.stickers{grid-template-columns:repeat(2,minmax(0,1fr))}.brand .name small{display:none}.mosaic{height:300px}.lockup{top:auto;bottom:20px;transform:none}.cal{width:84px}.cal span{font-size:40px}</style>
 </head>
 <body>
 <nav class="nav" aria-label="Principal">
@@ -151,6 +167,7 @@ footer a:hover{color:var(--orange)}
     <a class="brand" href="#top"><span class="hex"><img src="assets/logo-hex.png" alt=""></span><span class="name">AWS User Group<small>Málaga</small></span></a>
     <div class="links">
       <a href="#meetup"><span class="es">Próximo meetup</span><span class="en">Next meetup</span></a>
+      <a href="#anteriores"><span class="es">Anteriores</span><span class="en">Past meetups</span></a>
       <a href="#formatos"><span class="es">Qué hacemos</span><span class="en">What we do</span></a>
       <a href="#charla"><span class="es">Da una charla</span><span class="en">Give a talk</span></a>
       <a href="#boqui">Boqui</a>
@@ -170,6 +187,7 @@ footer a:hover{color:var(--orange)}
         <a class="btn ghost" href="#charla"><span class="es">Propón una charla</span><span class="en">Pitch a talk</span></a>
       </div>
     </div>
+    <div class="stats" id="stats"></div>
   </div>
   <div class="mosaic" role="img" aria-label="Mosaico de colores con Boqui, el boquerón mascota, nadando entre las celdas">
     <canvas id="mosaic"></canvas>
@@ -182,19 +200,22 @@ footer a:hover{color:var(--orange)}
   <div class="wrap next">
     <div>
       <h2><span class="es">Próximo meetup.</span><span class="en">Next meetup.</span></h2>
-      <div class="date">
-        <div class="cal" aria-hidden="true"><b id="calMonth"></b><span id="calDay"></span></div>
-        <div class="when"><span id="evWhen"></span><small id="evWhere"></small></div>
-      </div>
-      <p class="lead" id="evTitle"></p>
-      <div class="btns"><a class="btn main" data-link="meetup" href="#meetup"><span class="es">Reserva tu plaza</span><span class="en">Save your spot</span></a></div>
-      <p class="note" id="evNote"></p>
+      <div id="nextBody"></div>
     </div>
-    <ol class="agenda" id="agenda"></ol>
+    <div id="nextSide"></div>
   </div>
 </section>
 
-<section class="band formats" id="formatos">
+<section class="band formats" id="anteriores" hidden>
+  <div class="wrap">
+    <h2><span class="es">Meetups anteriores.</span><span class="en">Past meetups.</span></h2>
+    <p class="lead"><span class="es">Lo que hemos construido juntos hasta ahora. Las fotos y los datos vienen directamente de Meetup.</span><span class="en">What we've built together so far. Photos and numbers come straight from Meetup.</span></p>
+    <div class="past" id="past"></div>
+    <div class="more"><a class="btn ghost" data-link="meetupPast" href="#anteriores"><span class="es">Ver todos en Meetup</span><span class="en">See them all on Meetup</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="formatos">
   <div class="wrap">
     <h2><span class="es">Qué hacemos.</span><span class="en">What we do.</span></h2>
     <p class="lead"><span class="es">Aprender juntos lo que funciona en AWS, contado por quien lo ha construido aquí, en Málaga.</span><span class="en">Learning together what works on AWS, told by the people who built it here in Málaga.</span></p>
@@ -303,23 +324,13 @@ footer a:hover{color:var(--orange)}
    Links: leave "" until you have the URL; buttons then scroll to the matching section. */
 const SITE = {
   links: {
-    meetup: "",   // e.g. https://www.meetup.com/<your-group>/
+    meetup: "https://www.meetup.com/aws-user-group-malaga/",
+    meetupPast: "https://www.meetup.com/aws-user-group-malaga/events/?type=past",
     talk: "",     // a form or the Meetup page; falls back to contact
     linkedin: "", // LinkedIn page of the group
     contact: ""   // e.g. mailto:<group email> or a form
   },
-  event: {
-    sample: true, // set to false once the details below are real
-    date: "2027-01-21", time: "18:30",
-    where: { es: "Sede por confirmar · Málaga", en: "Venue to be confirmed · Málaga" },
-    title: { es: "re:Invent 2026 re:Cap: lo que de verdad cambia para tu equipo, en una tarde.", en: "re:Invent 2026 re:Cap: what actually changes for your team, in one evening." },
-    agenda: [
-      { t: "18:30", es: ["Llegada y bienvenida", "Café, pegatinas de Boqui y presentaciones"], en: ["Doors open", "Coffee, Boqui stickers and introductions"] },
-      { t: "18:45", es: ["re:Invent 2026 re:Cap", "Los lanzamientos que importan, con demos"], en: ["re:Invent 2026 re:Cap", "The launches that matter, with demos"] },
-      { t: "19:30", es: ["Charlas relámpago", "5 minutos, cualquier tema de AWS. ¿Te animas?"], en: ["Lightning talks", "5 minutes, any AWS topic. Up for it?"] },
-      { t: "20:00", es: ["Networking", "Pizza, bebida y conversación"], en: ["Networking", "Pizza, drinks and conversation"] }
-    ]
-  },
+  /* Events, member count and photos are NOT edited here: an hourly Lambda copies them from Meetup into events.json. */
   formats: [
     { tile: "talk", es: ["Charlas técnicas", "Casos reales de arquitectura, serverless, datos e IA generativa, con preguntas al final."], en: ["Technical talks", "Real architecture, serverless, data and generative AI stories, with Q&A at the end."] },
     { tile: "lab", es: ["Talleres prácticos", "Portátil en mano: construimos algo en una cuenta de AWS de principio a fin."], en: ["Hands-on workshops", "Laptop out: we build something in an AWS account from start to finish."] },
@@ -339,18 +350,61 @@ for (const a of document.querySelectorAll("[data-link]")) {
   if (url) { a.href = url; if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } }
 }
 
-/* event */
-const ev = SITE.event;
-const [y, m, d] = ev.date.split("-").map(Number);
-const day = new Date(y, m - 1, d);
-const fmt = (loc, o) => day.toLocaleDateString(loc, o);
-document.getElementById("calMonth").innerHTML = bi(fmt("es-ES", { month: "short" }).replace(".", ""), fmt("en-GB", { month: "short" }));
-document.getElementById("calDay").textContent = d;
-document.getElementById("evWhen").innerHTML = bi(fmt("es-ES", { weekday: "long", day: "numeric", month: "long" }) + ", " + ev.time, fmt("en-GB", { weekday: "long", day: "numeric", month: "long" }) + ", " + ev.time);
-document.getElementById("evWhere").innerHTML = bi(ev.where.es, ev.where.en);
-document.getElementById("evTitle").innerHTML = bi(ev.title.es, ev.title.en);
-document.getElementById("evNote").innerHTML = ev.sample ? bi("Agenda de ejemplo: la definitiva se publica en Meetup.", "Sample agenda: the final one is posted on Meetup.") : "";
-document.getElementById("agenda").innerHTML = ev.agenda.map(a => `<li><time>${esc(a.t)}</time><div><strong>${bi(a.es[0], a.en[0])}</strong><span>${bi(a.es[1], a.en[1])}</span></div></li>`).join("");
+/* events: rendered from events.json, which the Meetup sync Lambda writes every hour */
+const TZ = "Europe/Madrid";
+const isMeetup = u => typeof u === "string" && /^https:\/\/www\.meetup\.com\//.test(u);
+const isImg = k => typeof k === "string" && /^events\/img\/\d+\.jpeg$/.test(k);
+const fmtD = (iso, loc, o) => new Date(iso).toLocaleString(loc, { timeZone: TZ, ...o });
+const longDate = iso => bi(
+  fmtD(iso, "es-ES", { weekday: "long", day: "numeric", month: "long" }) + ", " + fmtD(iso, "es-ES", { hour: "2-digit", minute: "2-digit" }),
+  fmtD(iso, "en-GB", { weekday: "long", day: "numeric", month: "long" }) + ", " + fmtD(iso, "en-GB", { hour: "2-digit", minute: "2-digit" }));
+const shortDate = iso => bi(fmtD(iso, "es-ES", { day: "numeric", month: "short", year: "numeric" }), fmtD(iso, "en-GB", { day: "numeric", month: "short", year: "numeric" }));
+const goingTxt = (n, max, past) => n == null ? "" : past
+  ? bi(`${n} asistentes`, `${n} attended`)
+  : bi(max ? `${n} apuntados de ${max} plazas` : `${n} apuntados`, max ? `${n} going of ${max} spots` : `${n} going`);
+const venueTxt = e => e.online ? "Online" : e.venue ? esc(e.venue.name) + (e.venue.address ? `<small>${esc(e.venue.address)}</small>` : "") : bi("Sede por confirmar", "Venue to be confirmed");
+const sideCard = (e, label) => `<a class="side ev" href="${esc(e.url)}" target="_blank" rel="noopener">
+  ${isImg(e.image) ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : ""}
+  <div class="in"><small>${label} · ${shortDate(e.start)}</small><h3>${esc(e.title)}</h3>${e.excerpt ? `<p>${esc(e.excerpt)}</p>` : ""}${e.going != null ? `<span class="going">${goingTxt(e.going, e.max, true)}</span>` : ""}</div></a>`;
+
+const renderEvents = feed => {
+  const up = (feed.upcoming || []).filter(e => isMeetup(e.url));
+  const past = (feed.past || []).filter(e => isMeetup(e.url));
+  const st = feed.stats || {};
+  const stat = (n, es, en) => n ? `<div><b>${esc(n)}</b><span>${bi(es, en)}</span></div>` : "";
+  document.getElementById("stats").innerHTML = stat(st.members, "miembros en Meetup", "members on Meetup") + stat(st.meetups, "meetups celebrados", "meetups held") + stat(st.attendees, "asistentes en total", "attendees in total");
+
+  const body = document.getElementById("nextBody"), side = document.getElementById("nextSide");
+  const e = up[0];
+  if (e) {
+    body.innerHTML = `<div class="date">
+        <div class="cal" aria-hidden="true"><b>${bi(fmtD(e.start, "es-ES", { month: "short" }).replace(".", ""), fmtD(e.start, "en-GB", { month: "short" }))}</b><span>${esc(fmtD(e.start, "es-ES", { day: "numeric" }))}</span></div>
+        <div class="when">${longDate(e.start)}<small>${venueTxt(e)}</small></div>
+      </div>
+      <p class="lead">${esc(e.title)}</p>
+      ${e.going != null ? `<span class="going">${goingTxt(e.going, e.max, false)}</span>` : ""}
+      <div class="btns"><a class="btn main" href="${esc(e.url)}" target="_blank" rel="noopener">${bi("Apúntate en Meetup", "RSVP on Meetup")}</a></div>
+      ${up.length > 1 ? `<p class="note">${bi(`Y ${up.length - 1} más programados en Meetup.`, `And ${up.length - 1} more scheduled on Meetup.`)}</p>` : ""}`;
+    side.innerHTML = `<div class="side">${isImg(e.image) ? `<img src="${esc(e.image)}" alt="">` : ""}<div class="in"><small>${bi("De qué va", "What it's about")}</small><p>${esc(e.excerpt || "")}</p></div></div>`;
+  } else {
+    body.innerHTML = `<p class="lead">${bi("Estamos preparando el siguiente. Únete al grupo en Meetup y te avisamos en cuanto se publique la fecha.", "We're preparing the next one. Join the group on Meetup and you'll hear as soon as the date is out.")}</p>
+      <div class="btns"><a class="btn main" href="${esc(SITE.links.meetup)}" target="_blank" rel="noopener">${bi("Únete en Meetup", "Join on Meetup")}</a></div>`;
+    side.innerHTML = past[0] ? sideCard(past[0], bi("Último meetup", "Latest meetup")) : "";
+  }
+
+  if (past.length) {
+    document.getElementById("past").innerHTML = past.slice(0, 6).map(p => `<a class="ev" href="${esc(p.url)}" target="_blank" rel="noopener">
+      ${isImg(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<div class="ph"></div>`}
+      <div class="in"><time datetime="${esc(p.start)}">${shortDate(p.start)}</time><h3>${esc(p.title)}</h3>
+      <div class="meta">${p.venue ? `<span>${esc(p.venue.name)}</span>` : p.online ? "<span>Online</span>" : ""}${p.going != null ? `<span>${goingTxt(p.going, null, true)}</span>` : ""}</div></div></a>`).join("");
+    document.getElementById("anteriores").hidden = false;
+  }
+};
+const noFeed = () => {
+  document.getElementById("nextBody").innerHTML = `<p class="lead">${bi("Todas las fechas se publican en Meetup. Únete al grupo y te avisamos del próximo.", "All dates are posted on Meetup. Join the group and you'll hear about the next one.")}</p>
+    <div class="btns"><a class="btn main" href="${esc(SITE.links.meetup)}" target="_blank" rel="noopener">${bi("Únete en Meetup", "Join on Meetup")}</a></div>`;
+};
+fetch("events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(renderEvents).catch(noFeed);
 
 /* building-block tiles: colour square + black geometric glyph */
 const TILE = {
