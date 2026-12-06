@@ -16,6 +16,8 @@ GitHub Actions ──cdk deploy──▶ CloudFormation (us-east-1)
                                  ├─ BucketDeployment (uploads site/, invalidates the cache)
                                  ├─ Lambda "MeetupSync" (hourly via EventBridge, and after each deploy)
                                  │    reads meetup.com/aws-user-group-malaga → events.json + event photos in the bucket
+                                 └─ /api/contact (CloudFront behavior) → HTTP API (throttled) → Lambda "Contact"
+                                      → DynamoDB "Submissions" (TTL 18 months) + SES email to the co-organizers
                                  └─ optional: ACM certificate + Route 53 records for a custom domain
 ```
 
@@ -25,6 +27,7 @@ GitHub Actions ──cdk deploy──▶ CloudFormation (us-east-1)
 | `infra/lib/site-stack.ts` | Bucket, CloudFront, headers, deployment, optional domain. |
 | `infra/lib/github-deploy-stack.ts` | GitHub OIDC provider + a deploy role limited to this repo's `main` branch, which can only assume the CDK bootstrap roles. |
 | `infra/lambda/meetup-sync/` | The sync: `feed.mjs` parses the group's public Meetup pages (pure, testable), `index.mjs` writes to S3. |
+| `infra/lambda/contact/` | Talk proposals, sponsor offers and "help organise" messages from the site form. |
 | `infra/scripts/sync-local.mjs` | Writes the same `events.json` and photos into `site/` for local preview. |
 | `.github/workflows/deploy.yml` | Deploys on every push to `main` that touches `site/` or `infra/`. |
 
@@ -40,6 +43,19 @@ Preview locally:
 node infra/scripts/sync-local.mjs      # writes site/events.json and site/events/img (gitignored)
 python3 -m http.server -d site 8000    # open http://localhost:8000
 ```
+
+## Contact form
+
+"Envía tu propuesta", "Hablemos", "Escríbenos" and the footer "Contacto" open one on-site form (talk / sponsor / help organise). It posts to `/api/contact` on the same CloudFront, so the page's CSP stays `'self'`. The Lambda validates the input, stores it in DynamoDB (kept 18 months) and emails the co-organizers with Reply-To set to the sender. Bots are filtered with a hidden field and a minimum fill time; API Gateway throttles to 2 req/s (burst 10).
+
+Recipients and sender are **not in this repo**. They live in SSM:
+
+```bash
+aws ssm put-parameter --name /ugmalaga/contact/config --type String --overwrite \
+  --value '{"recipients":["organizer1@example.com","organizer2@example.com"],"sender":"AWS UG Málaga web <organizer1@example.com>"}'
+```
+
+(SSM reserves names starting with "aws", hence `/ugmalaga/...`.) While SES is in sandbox, every recipient and the sender must be verified identities: `aws sesv2 create-email-identity --email-identity <address>`, then click the email.
 
 ## Updating the rest
 

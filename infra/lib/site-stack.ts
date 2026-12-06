@@ -1,7 +1,10 @@
 import * as path from "path";
 import { CfnOutput, Duration, RemovalPolicy, Stack, StackProps } from "aws-cdk-lib";
+import * as apigw from "aws-cdk-lib/aws-apigatewayv2";
+import * as apigwInt from "aws-cdk-lib/aws-apigatewayv2-integrations";
 import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
+import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as events from "aws-cdk-lib/aws-events";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as eventTargets from "aws-cdk-lib/aws-events-targets";
@@ -20,6 +23,8 @@ export interface SiteStackProps extends StackProps {
   domainName?: string;
   /** Meetup group urlname whose events the site shows. */
   meetupGroup?: string;
+  /** SSM parameter holding {"recipients":[...],"sender":"..."} for the contact form (kept out of this public repo). */
+  contactConfigParam?: string;
 }
 
 /**
@@ -128,6 +133,49 @@ export class SiteStack extends Stack {
       handler: meetupSync,
       executeAfter: [deployment],
       executeOnHandlerChange: true,
+    });
+
+    // Contact form: POST /api/contact -> HTTP API -> Lambda -> DynamoDB + SES email to the organizers.
+    const submissions = new dynamodb.Table(this, "Submissions", {
+      partitionKey: { name: "pk", type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      timeToLiveAttribute: "expiresAt",
+      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+      removalPolicy: RemovalPolicy.RETAIN, // people's messages: never deleted with the stack
+    });
+    const configParam = props.contactConfigParam ?? "/ugmalaga/contact/config";
+    const contact = new lambda.Function(this, "Contact", {
+      description: "Stores talk proposals / sponsor offers and emails the co-organizers",
+      runtime: lambda.Runtime.NODEJS_22_X,
+      architecture: lambda.Architecture.ARM_64,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(path.join(__dirname, "../lambda/contact")),
+      timeout: Duration.seconds(10),
+      memorySize: 256,
+      environment: { TABLE: submissions.tableName, CONFIG_PARAM: configParam },
+      logGroup: new logs.LogGroup(this, "ContactLogs", { retention: logs.RetentionDays.THREE_MONTHS, removalPolicy: RemovalPolicy.DESTROY }),
+    });
+    submissions.grant(contact, "dynamodb:PutItem");
+    contact.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["ssm:GetParameter"],
+      resources: [this.formatArn({ service: "ssm", resource: "parameter", resourceName: configParam.replace(/^\//, "") })],
+    }));
+    contact.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["ses:SendEmail"],
+      resources: [this.formatArn({ service: "ses", resource: "identity", resourceName: "*" })],
+    }));
+
+    const api = new apigw.HttpApi(this, "Api", { description: "AWS UG Malaga website API (reached through CloudFront)" });
+    api.addRoutes({ path: "/api/contact", methods: [apigw.HttpMethod.POST], integration: new apigwInt.HttpLambdaIntegration("ContactInt", contact) });
+    // Throttle the whole API: a contact form never needs more.
+    (api.defaultStage!.node.defaultChild as apigw.CfnStage).defaultRouteSettings = { throttlingBurstLimit: 10, throttlingRateLimit: 2 };
+
+    distribution.addBehavior("/api/contact", new origins.HttpOrigin(`${api.apiId}.execute-api.${this.region}.amazonaws.com`), {
+      allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+      viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
+      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+      responseHeadersPolicy: headers,
     });
 
     if (zone && props.domainName) {

@@ -11,7 +11,7 @@ const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: "us-east-1" };
 
 const domainName: string | undefined = app.node.tryGetContext("domainName") || undefined;
 
-new SiteStack(app, "AwsUgMalagaSite", { env, domainName, meetupGroup: app.node.tryGetContext("meetupGroup") || undefined });
+new SiteStack(app, "AwsUgMalagaSite", { env, domainName, meetupGroup: app.node.tryGetContext("meetupGroup") || undefined, contactConfigParam: app.node.tryGetContext("contactConfigParam") || undefined });
 
 // Attendee API (awsugm CLI / MCP). Reads events.json from the public site, so it doesn't depend on the site stack.
 new ApiStack(app, "AwsUgMalagaApi", {
