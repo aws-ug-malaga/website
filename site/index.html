@@ -97,6 +97,35 @@ p{margin:0 0 14px;max-width:62ch}
 .ev h3{font-size:20px;margin:0}
 .ev .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
 .more{display:flex;justify-content:flex-start;margin-top:28px}
+dialog.form{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+dialog.form::backdrop{background:rgba(1,1,3,.72)}
+.form .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 24px 0}
+.form h2{font-size:clamp(28px,4vw,40px);margin:0}
+.form .x{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;font-size:22px;cursor:pointer}
+.form form{padding:16px 24px 24px;display:grid;gap:14px}
+.types{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.types label{position:relative}
+.types input{position:absolute;opacity:0;inset:0}
+.types input+span{display:inline-flex;min-height:44px;align-items:center;padding:8px 14px;border-radius:8px;border:2px solid var(--line);font-weight:700;font-size:15px;cursor:pointer}
+.types input:checked+span{border-color:var(--orange);background:var(--orange);color:var(--black)}
+.types input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.f{display:grid;gap:6px}
+.f label{font-weight:600;font-size:15px}
+.f input,.f textarea,.f select{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{outline:2px solid var(--orange);outline-offset:1px}
+.f [aria-invalid=true]{border-color:var(--pink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+fieldset.part{border:0;padding:0;margin:0;display:grid;gap:14px}
+fieldset.part[disabled]{display:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
+.consent input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--orange)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:15px;font-weight:600;min-height:1.4em;margin:0}
+.msg.err{color:var(--pink)}
+.done{padding:8px 24px 28px}
+.done p{font-size:18px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
 /* formats: building-block tiles */
 .formats{background:var(--card)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
@@ -231,7 +260,7 @@ footer a:hover{color:var(--orange)}
       <h2><span class="es">Sube al escenario.</span><span class="en">Take the stage.</span></h2>
       <p class="lead"><span class="es">No hace falta ser experto. Las mejores charlas cuentan algo real: una migración, un fallo en producción, un side project con Bedrock.</span><span class="en">You don't need to be an expert. The best talks tell something real: a migration, a production incident, a side project on Bedrock.</span></p>
       <div class="chips" id="topics"></div>
-      <div class="btns"><a class="btn main" data-link="talk" href="#charla"><span class="es">Envía tu propuesta</span><span class="en">Send your proposal</span></a></div>
+      <div class="btns"><a class="btn main" data-form="talk" href="#charla"><span class="es">Envía tu propuesta</span><span class="en">Send your proposal</span></a></div>
     </div>
     <div class="code"><pre id="code"></pre></div>
     <ol class="steps">
@@ -266,7 +295,7 @@ footer a:hover{color:var(--orange)}
           <li><span class="es">Swag, créditos o premios para talleres</span><span class="en">Swag, credits or prizes for workshops</span></li>
           <li><span class="es">Presenta a tu equipo y lo que estáis contratando</span><span class="en">Introduce your team and the roles you're hiring for</span></li>
         </ul>
-        <div class="btns"><a class="btn dark" data-link="contact" href="#patrocina"><span class="es">Hablemos</span><span class="en">Let's talk</span></a></div>
+        <div class="btns"><a class="btn dark" data-form="sponsor" href="#patrocina"><span class="es">Hablemos</span><span class="en">Let's talk</span></a></div>
       </div>
       <div class="card">
         <h3><span class="es">Quién lo organiza</span><span class="en">Who runs it</span></h3>
@@ -281,7 +310,7 @@ footer a:hover{color:var(--orange)}
             <div><strong>Fernando Blesa</strong><span><span class="es">Co-organizador</span><span class="en">Co-organizer</span></span></div>
           </div>
         </div>
-        <p style="margin-top:22px"><span class="es">¿Te apetece echar una mano con la organización?</span><span class="en">Fancy helping organise?</span> <a class="textlink" data-link="contact" href="#patrocina"><span class="es">Escríbenos</span><span class="en">Get in touch</span></a></p>
+        <p style="margin-top:22px"><span class="es">¿Te apetece echar una mano con la organización?</span><span class="en">Fancy helping organise?</span> <a class="textlink" data-form="organise" href="#patrocina"><span class="es">Escríbenos</span><span class="en">Get in touch</span></a></p>
       </div>
     </div>
   </div>
@@ -298,6 +327,53 @@ footer a:hover{color:var(--orange)}
 </section>
 </main>
 
+<dialog class="form" id="formDlg" aria-labelledby="formTitle">
+  <div class="head">
+    <h2 id="formTitle"><span class="es">Escríbenos.</span><span class="en">Get in touch.</span></h2>
+    <button class="x" type="button" id="formClose" aria-label="Cerrar">×</button>
+  </div>
+  <form id="contactForm" novalidate>
+    <fieldset class="types">
+      <legend class="hp">Tipo</legend>
+      <label><input type="radio" name="type" value="talk" checked><span><span class="es">Proponer una charla</span><span class="en">Propose a talk</span></span></label>
+      <label><input type="radio" name="type" value="sponsor"><span><span class="es">Patrocinar o ceder espacio</span><span class="en">Sponsor or host</span></span></label>
+      <label><input type="radio" name="type" value="organise"><span><span class="es">Ayudar a organizar</span><span class="en">Help organise</span></span></label>
+    </fieldset>
+    <div class="row">
+      <div class="f"><label for="cf-name"><span class="es">Nombre</span><span class="en">Name</span></label><input id="cf-name" name="name" required maxlength="100" autocomplete="name"></div>
+      <div class="f"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+    </div>
+    <fieldset class="part" data-for="talk">
+      <div class="f"><label for="cf-title"><span class="es">Título de la charla</span><span class="en">Talk title</span></label><input id="cf-title" name="title" required maxlength="160"></div>
+      <div class="f"><label for="cf-summary"><span class="es">De qué va (tres líneas bastan)</span><span class="en">What it's about (three lines are enough)</span></label><textarea id="cf-summary" name="summary" required maxlength="2000"></textarea></div>
+      <div class="row">
+        <div class="f"><label for="cf-length"><span class="es">Formato</span><span class="en">Format</span></label><select id="cf-length" name="length"><option value="20-30 min">Charla (20–30 min) / Talk</option><option value="5-10 min">Relámpago (5–10 min) / Lightning</option><option value="workshop">Taller / Workshop</option></select></div>
+        <div class="f"><label for="cf-language"><span class="es">Idioma</span><span class="en">Language</span></label><select id="cf-language" name="language"><option value="es">Español</option><option value="en">English</option><option value="es/en">Me da igual / Either</option></select></div>
+      </div>
+      <div class="f"><label for="cf-links"><span class="es">Enlaces (opcional: GitHub, LinkedIn, slides)</span><span class="en">Links (optional: GitHub, LinkedIn, slides)</span></label><input id="cf-links" name="links" maxlength="500"></div>
+    </fieldset>
+    <fieldset class="part" data-for="sponsor" disabled>
+      <div class="row">
+        <div class="f"><label for="cf-company"><span class="es">Empresa</span><span class="en">Company</span></label><input id="cf-company" name="company" required maxlength="120" autocomplete="organization"></div>
+        <div class="f"><label for="cf-offer"><span class="es">Qué ofrecéis</span><span class="en">What you offer</span></label><select id="cf-offer" name="offer"><option>Sede / Venue</option><option>Pizza y bebida / Food & drinks</option><option>Swag, créditos o premios / Swag, credits, prizes</option><option>Varias cosas / Several</option></select></div>
+      </div>
+      <div class="f"><label for="cf-smsg"><span class="es">Mensaje (opcional)</span><span class="en">Message (optional)</span></label><textarea id="cf-smsg" name="message" maxlength="2000"></textarea></div>
+    </fieldset>
+    <fieldset class="part" data-for="organise" disabled>
+      <div class="f"><label for="cf-omsg"><span class="es">¿Cómo te gustaría ayudar?</span><span class="en">How would you like to help?</span></label><textarea id="cf-omsg" name="message" required maxlength="2000"></textarea></div>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="consent"><input type="checkbox" id="cf-consent" name="consent" required><span><span class="es">Acepto que los co-organizadores del grupo usen estos datos solo para responderme. Se borran a los 18 meses.</span><span class="en">I agree that the group's co-organizers use these details only to reply to me. They are deleted after 18 months.</span></span></label>
+    <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+    <div class="btns" style="margin-top:0"><button class="btn main" type="submit" id="formSend"><span class="es">Enviar</span><span class="en">Send</span></button></div>
+  </form>
+  <div class="done" id="formDone" hidden>
+    <p><strong><span class="es">¡Gracias! Os escribimos pronto.</span><span class="en">Thanks! We'll get back to you soon.</span></strong></p>
+    <p class="lead"><span class="es">Hugo y Fernando reciben tu mensaje ahora mismo.</span><span class="en">Hugo and Fernando get your message right now.</span></p>
+    <div class="btns"><button class="btn dark" type="button" id="formAgain"><span class="es">Cerrar</span><span class="en">Close</span></button></div>
+  </div>
+</dialog>
+
 <footer class="band">
   <div class="wrap">
     <div>
@@ -309,7 +385,7 @@ footer a:hover{color:var(--orange)}
       <ul>
         <li><a data-link="meetup" href="#meetup">Meetup</a></li>
         <li><a data-link="linkedin" href="#top">LinkedIn</a></li>
-        <li><a data-link="contact" href="#patrocina"><span class="es">Contacto</span><span class="en">Contact</span></a></li>
+        <li><a data-form="organise" href="#patrocina"><span class="es">Contacto</span><span class="en">Contact</span></a></li>
       </ul>
     </div>
     <div>
@@ -524,6 +600,54 @@ const loop = t => { if (t - last > 110) { drawBoqui(t); last = t; } requestAnima
 const ro = new ResizeObserver(() => { build(); drawBoqui(performance.now()); });
 ro.observe(cv);
 if (!still) requestAnimationFrame(loop);
+
+/* contact form: talk proposals, sponsors, helping organise -> POST /api/contact */
+const dlg = document.getElementById("formDlg"), form = document.getElementById("contactForm");
+const msg = document.getElementById("formMsg"), sendBtn = document.getElementById("formSend");
+let openedAt = 0;
+const setType = t => {
+  for (const r of form.elements.type) r.checked = r.value === t;
+  for (const fs of form.querySelectorAll("fieldset.part")) fs.disabled = fs.dataset.for !== t;
+};
+const openForm = t => {
+  form.hidden = false; document.getElementById("formDone").hidden = true;
+  msg.textContent = ""; msg.className = "msg"; setType(t); openedAt = Date.now();
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  setTimeout(() => document.getElementById("cf-name").focus(), 30);
+};
+const closeForm = () => { if (dlg.open) dlg.close(); };
+for (const a of document.querySelectorAll("[data-form]")) a.addEventListener("click", ev => { ev.preventDefault(); openForm(a.dataset.form); });
+for (const r of form.elements.type) r.addEventListener("change", () => setType(r.value));
+document.getElementById("formClose").addEventListener("click", closeForm);
+document.getElementById("formAgain").addEventListener("click", closeForm);
+dlg.addEventListener("click", ev => { if (ev.target === dlg) closeForm(); });
+const T = (es, en) => root.lang === "en" ? en : es;
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  for (const el of form.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+  const bad = [...form.querySelectorAll("input,textarea,select")].find(el => !el.closest("fieldset[disabled]") && !el.checkValidity());
+  if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); msg.className = "msg err"; msg.textContent = bad.type === "checkbox" ? T("Marca la casilla para poder responderte.", "Tick the box so we can reply.") : bad.type === "email" ? T("Revisa el email.", "Check the email address.") : T("Falta un campo obligatorio.", "A required field is missing."); return; }
+  const data = { type: form.elements.type.value, lang: root.lang, elapsedMs: Date.now() - openedAt, consent: form.elements.consent.checked, website: form.elements.website.value };
+  for (const el of form.querySelectorAll("input[name],textarea[name],select[name]")) {
+    if (el.closest("fieldset[disabled]") || ["type", "consent", "website"].includes(el.name)) continue;
+    data[el.name] = el.value.trim();
+  }
+  sendBtn.disabled = true; msg.className = "msg"; msg.textContent = T("Enviando…", "Sending…");
+  try {
+    const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+    if (res.status === 429) throw new Error(T("Demasiados envíos seguidos. Prueba en un minuto.", "Too many submissions. Try again in a minute."));
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) {
+      const f = out.field && form.querySelector(`[name="${CSS.escape(out.field)}"]:not(fieldset[disabled] *)`);
+      if (f) { f.setAttribute("aria-invalid", "true"); f.focus(); }
+      throw new Error(T("No se ha podido enviar. Revisa los campos e inténtalo otra vez.", "Couldn't send it. Check the fields and try again."));
+    }
+    form.reset(); form.hidden = true; document.getElementById("formDone").hidden = false;
+  } catch (e) {
+    msg.className = "msg err";
+    msg.textContent = e instanceof TypeError ? T("Sin conexión. Inténtalo de nuevo.", "No connection. Please try again.") : e.message;
+  } finally { sendBtn.disabled = false; }
+});
 
 /* language toggle, remembered on this device */
 const btn = document.getElementById("lang");
